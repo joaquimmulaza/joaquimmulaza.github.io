@@ -101,22 +101,42 @@ if (selectItems.length && selectValue && select) {
       const selectedValue = this.innerText.toLowerCase();
       selectValue.innerText = this.innerText;
       elementToggleFunc(select);
-      filterFunc(selectedValue);
+      applyFilter(selectedValue, this.innerText);
     });
   }
 }
 
 let lastClickedBtn = filterBtn[0];
 
+const FILTER_LABELS = {
+  todos: 'Todos',
+  'web design': 'Web design',
+  aplicativos: 'Aplicativos',
+  'desenvolvimento web': 'Desenvolvimento web',
+  'design grafico': 'Design Grafico',
+};
+
+const applyFilter = function (selectedValue, displayLabel) {
+  filterFunc(selectedValue);
+
+  const label = displayLabel || FILTER_LABELS[selectedValue] || selectedValue;
+
+  if (selectValue) {
+    selectValue.innerText = label;
+  }
+
+  for (let i = 0; i < filterBtn.length; i++) {
+    const isActive = filterBtn[i].innerText.toLowerCase() === selectedValue;
+    filterBtn[i].classList.toggle('active', isActive);
+    if (isActive) {
+      lastClickedBtn = filterBtn[i];
+    }
+  }
+};
+
 for (let i = 0; i < filterBtn.length; i++) {
   filterBtn[i].addEventListener('click', function () {
-    const selectedValue = this.innerText.toLowerCase();
-    if (selectValue) selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    if (lastClickedBtn) lastClickedBtn.classList.remove('active');
-    this.classList.add('active');
-    lastClickedBtn = this;
+    applyFilter(this.innerText.toLowerCase(), this.innerText);
   });
 }
 
@@ -185,9 +205,207 @@ window.addEventListener(
   { passive: true }
 );
 
+const findNavLinkByPage = function (pageName) {
+  for (let i = 0; i < navigationLinks.length; i++) {
+    if (navigationLinks[i].textContent.trim().toLowerCase() === pageName) {
+      return navigationLinks[i];
+    }
+  }
+  return null;
+};
+
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener('click', function () {
     const targetPageName = this.textContent.trim().toLowerCase();
     setActivePage(targetPageName, this);
+  });
+}
+
+// service cards → Projetos + filter (#2)
+const serviceNavButtons = document.querySelectorAll('[data-service-nav]');
+
+for (let i = 0; i < serviceNavButtons.length; i++) {
+  serviceNavButtons[i].addEventListener('click', function () {
+    const filterValue = this.dataset.serviceNav;
+    const projectsNav = findNavLinkByPage('projetos');
+
+    if (projectsNav) {
+      setActivePage('projetos', projectsNav);
+    }
+
+    applyFilter(filterValue, FILTER_LABELS[filterValue]);
+  });
+}
+
+// shared portfolio dialog — image preview (#1) + project detail (#3)
+const portfolioDialog = document.querySelector('[data-portfolio-dialog]');
+const dialogCloseBtn = document.querySelector('[data-dialog-close]');
+const dialogImg = document.querySelector('[data-dialog-img]');
+const dialogBody = document.querySelector('[data-dialog-body]');
+const dialogTitle = document.querySelector('[data-dialog-title]');
+const dialogStack = document.querySelector('[data-dialog-stack]');
+const dialogDesc = document.querySelector('[data-dialog-desc]');
+const dialogLive = document.querySelector('[data-dialog-live]');
+const dialogCode = document.querySelector('[data-dialog-code]');
+
+let dialogReturnFocus = null;
+
+const closePortfolioDialog = function () {
+  if (!portfolioDialog) {
+    return;
+  }
+
+  if (portfolioDialog.open) {
+    portfolioDialog.close();
+  }
+  portfolioDialog.classList.remove('portfolio-dialog--image');
+
+  if (dialogReturnFocus && typeof dialogReturnFocus.focus === 'function') {
+    dialogReturnFocus.focus();
+  }
+
+  dialogReturnFocus = null;
+};
+
+const openPortfolioDialog = function () {
+  if (!portfolioDialog) {
+    return;
+  }
+
+  if (typeof portfolioDialog.showModal === 'function') {
+    portfolioDialog.showModal();
+  }
+
+  dialogCloseBtn.focus();
+};
+
+const openImagePreview = function (img, trigger) {
+  if (!img || !portfolioDialog) {
+    return;
+  }
+
+  dialogReturnFocus = trigger;
+  dialogBody.hidden = true;
+  dialogImg.src = img.currentSrc || img.src;
+  dialogImg.alt = img.alt || '';
+
+  portfolioDialog.classList.add('portfolio-dialog--image');
+  portfolioDialog.removeAttribute('aria-labelledby');
+  portfolioDialog.setAttribute('aria-label', img.alt || 'Pré-visualização da imagem');
+
+  openPortfolioDialog();
+};
+
+const openProjectDetail = function (projectItem, trigger) {
+  if (!projectItem || !portfolioDialog) {
+    return;
+  }
+
+  const img = projectItem.querySelector('.project-img img');
+  const titleEl = projectItem.querySelector('.project-title');
+  const categoryEl = projectItem.querySelector('.project-category');
+
+  const liveUrl = projectItem.dataset.liveUrl || '';
+  const codeUrl = projectItem.dataset.codeUrl || '';
+  const desc = projectItem.dataset.projectDesc || '';
+
+  dialogReturnFocus = trigger;
+  dialogBody.hidden = false;
+
+  if (img) {
+    dialogImg.src = img.currentSrc || img.src;
+    dialogImg.alt = img.alt || '';
+  }
+
+  dialogTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
+  dialogStack.textContent = categoryEl ? categoryEl.textContent.trim() : '';
+  dialogDesc.textContent = desc;
+
+  if (liveUrl) {
+    dialogLive.href = liveUrl;
+    dialogLive.hidden = false;
+  } else {
+    dialogLive.hidden = true;
+  }
+
+  if (codeUrl) {
+    dialogCode.href = codeUrl;
+    dialogCode.hidden = false;
+  } else {
+    dialogCode.hidden = true;
+  }
+
+  portfolioDialog.classList.remove('portfolio-dialog--image');
+  portfolioDialog.removeAttribute('aria-label');
+  portfolioDialog.setAttribute('aria-labelledby', 'portfolio-dialog-title');
+
+  openPortfolioDialog();
+};
+
+if (portfolioDialog) {
+  portfolioDialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closePortfolioDialog();
+  });
+
+  portfolioDialog.addEventListener('click', function (event) {
+    if (event.target === portfolioDialog) {
+      closePortfolioDialog();
+    }
+  });
+
+  portfolioDialog.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closePortfolioDialog();
+      return;
+    }
+
+    if (event.key !== 'Tab' || !portfolioDialog.open) {
+      return;
+    }
+
+    const focusable = portfolioDialog.querySelectorAll(
+      'button:not([disabled]):not([hidden]), a[href]:not([hidden])'
+    );
+
+    if (!focusable.length) {
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+if (dialogCloseBtn) {
+  dialogCloseBtn.addEventListener('click', closePortfolioDialog);
+}
+
+const projectOpenButtons = document.querySelectorAll('[data-project-open]');
+
+for (let i = 0; i < projectOpenButtons.length; i++) {
+  projectOpenButtons[i].addEventListener('click', function () {
+    const projectItem = this.closest('[data-filter-item]');
+    openProjectDetail(projectItem, this);
+  });
+}
+
+const projectPreviewButtons = document.querySelectorAll('[data-project-preview]');
+
+for (let i = 0; i < projectPreviewButtons.length; i++) {
+  projectPreviewButtons[i].addEventListener('click', function (event) {
+    event.stopPropagation();
+    const projectItem = this.closest('[data-filter-item]');
+    const img = projectItem ? projectItem.querySelector('.project-img img') : null;
+    openImagePreview(img, this);
   });
 }

@@ -4,12 +4,35 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  const formatCount = (value, el) => {
+    if (el.dataset.countFormat === 'space-thousands') {
+      return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    }
+    return String(value);
+  };
+
+  const applyFinalCounts = () => {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      if (!Number.isFinite(target)) return;
+      el.textContent = formatCount(target, el);
+    });
+  };
+
+  const resetCountsForAnimation = () => {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      el.textContent = formatCount(0, el);
+    });
+  };
+
   if (reduced) {
     document.documentElement.classList.add('motion-reduced');
+    applyFinalCounts();
     return;
   }
 
   document.documentElement.classList.add('motion-enabled');
+  resetCountsForAnimation();
 
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -49,14 +72,6 @@
 
   document.querySelectorAll('.contact-form, .mapbox, .form-btn').forEach((el) => markReveal(el));
 
-  // Animated counters (community stats)
-  const formatCount = (value, el) => {
-    if (el.dataset.countFormat === 'space-thousands') {
-      return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-    }
-    return String(value);
-  };
-
   const counterObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -85,7 +100,6 @@
 
   document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
 
-  // Page transitions (nav change)
   document.addEventListener('portfolio:page-change', (event) => {
     const page = event.detail && event.detail.page;
     if (!page) return;
@@ -100,7 +114,6 @@
     );
   });
 
-  // Project card pointer glow + image parallax (desktop)
   if (finePointer) {
     document.documentElement.classList.add('has-pointer-glow');
 
@@ -128,10 +141,6 @@
       });
     });
   }
-
-  // Tap ripple feedback on mobile cards/buttons
-  const tapObserver = new IntersectionObserver(() => {}, { threshold: 0 });
-  void tapObserver;
 
   document.addEventListener(
     'pointerdown',

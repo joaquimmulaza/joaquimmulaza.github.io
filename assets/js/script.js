@@ -20,8 +20,18 @@ const elementToggleFunc = function (elem) {
 const sidebar = document.querySelector('[data-sidebar]');
 const sidebarBtn = document.querySelector('[data-sidebar-btn]');
 
+const syncSidebarExpanded = function () {
+  if (!sidebarBtn || !sidebar) return;
+  const expanded = sidebar.classList.contains('active');
+  sidebarBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+};
+
 if (sidebarBtn && sidebar) {
-  sidebarBtn.addEventListener('click', () => elementToggleFunc(sidebar));
+  sidebarBtn.addEventListener('click', () => {
+    elementToggleFunc(sidebar);
+    syncSidebarExpanded();
+  });
+  syncSidebarExpanded();
 }
 
 // testimonials modal (kept for template compatibility)
@@ -157,16 +167,45 @@ const form = document.querySelector('[data-form]');
 const formInputs = document.querySelectorAll('[data-form-input]');
 const formBtn = document.querySelector('[data-form-btn]');
 
+const formStatus = document.querySelector('[data-form-status]');
+
+const updateFormStatus = function () {
+  if (!form || !formBtn) return;
+
+  const missing = [];
+
+  for (let i = 0; i < formInputs.length; i++) {
+    const input = formInputs[i];
+    if (input.validity.valid) continue;
+
+    if (input.id === 'contact-fullname' || input.name === 'fullname') {
+      missing.push('nome completo');
+    } else if (input.id === 'contact-email' || input.name === 'email') {
+      missing.push('email válido');
+    } else if (input.id === 'contact-message' || input.name === 'message') {
+      missing.push('mensagem');
+    }
+  }
+
+  if (form.checkValidity()) {
+    formBtn.removeAttribute('disabled');
+    if (formStatus) formStatus.textContent = '';
+  } else {
+    formBtn.setAttribute('disabled', '');
+    if (formStatus) {
+      formStatus.textContent =
+        missing.length > 0
+          ? `Preencha: ${missing.join(', ')}.`
+          : 'Preencha todos os campos obrigatórios.';
+    }
+  }
+};
+
 if (form && formBtn) {
   for (let i = 0; i < formInputs.length; i++) {
-    formInputs[i].addEventListener('input', function () {
-      if (form.checkValidity()) {
-        formBtn.removeAttribute('disabled');
-      } else {
-        formBtn.setAttribute('disabled', '');
-      }
-    });
+    formInputs[i].addEventListener('input', updateFormStatus);
   }
+  updateFormStatus();
 }
 
 // navigation — instant swap (high frequency); sliding indicator only

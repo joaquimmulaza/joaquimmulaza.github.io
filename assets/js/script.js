@@ -168,7 +168,7 @@ const setActivePage = function (targetPageName, clickedLink) {
     updateNavIndicator(clickedLink);
   }
 
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'instant' });
+  window.scrollTo(0, 0);
 };
 
 const initialNav = document.querySelector('[data-nav-link].active');

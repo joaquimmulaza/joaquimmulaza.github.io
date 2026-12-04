@@ -70,10 +70,12 @@ if (select) {
 }
 
 const filterFunc = function (selectedValue) {
+  const key = normalizeFilterKey(selectedValue);
+
   for (let i = 0; i < filterItems.length; i++) {
     const item = filterItems[i];
     const show =
-      selectedValue === 'todos' || selectedValue === item.dataset.category;
+      key === 'todos' || key === item.dataset.category;
 
     if (show) {
       if (!item.classList.contains('active')) {
@@ -98,7 +100,7 @@ const filterFunc = function (selectedValue) {
 if (selectItems.length && selectValue && select) {
   for (let i = 0; i < selectItems.length; i++) {
     selectItems[i].addEventListener('click', function () {
-      const selectedValue = this.innerText.toLowerCase();
+      const selectedValue = normalizeFilterKey(this.innerText);
       selectValue.innerText = this.innerText;
       elementToggleFunc(select);
       applyFilter(selectedValue, this.innerText);
@@ -108,25 +110,35 @@ if (selectItems.length && selectValue && select) {
 
 let lastClickedBtn = filterBtn[0];
 
-const FILTER_LABELS = {
-  todos: 'Todos',
-  'web design': 'Web design',
-  aplicativos: 'Aplicativos',
-  'desenvolvimento web': 'Desenvolvimento web',
-  'design grafico': 'Design Grafico',
+const normalizeFilterKey = function (value) {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 };
 
-const applyFilter = function (selectedValue, displayLabel) {
-  filterFunc(selectedValue);
+const FILTER_LABELS = {
+  todos: 'Todos',
+  aplicacoes: 'Aplicações',
+  'desenvolvimento web': 'Desenvolvimento web',
+};
 
-  const label = displayLabel || FILTER_LABELS[selectedValue] || selectedValue;
+const MAP_EMBED_SRC =
+  'https://www.google.com/maps/d/u/0/embed?mid=1lEAFKWnV9iXI80mk4OyUOfLwWa4&msa=0&ie=UTF8&t=h&ll=-8.83833300000001%2C13.234444000000014&spn=0%2C0&output=embed&z=17';
+
+const applyFilter = function (selectedValue, displayLabel) {
+  const key = normalizeFilterKey(selectedValue);
+  filterFunc(key);
+
+  const label = displayLabel || FILTER_LABELS[key] || selectedValue;
 
   if (selectValue) {
     selectValue.innerText = label;
   }
 
   for (let i = 0; i < filterBtn.length; i++) {
-    const isActive = filterBtn[i].innerText.toLowerCase() === selectedValue;
+    const isActive = normalizeFilterKey(filterBtn[i].innerText) === key;
     filterBtn[i].classList.toggle('active', isActive);
     if (isActive) {
       lastClickedBtn = filterBtn[i];
@@ -136,7 +148,7 @@ const applyFilter = function (selectedValue, displayLabel) {
 
 for (let i = 0; i < filterBtn.length; i++) {
   filterBtn[i].addEventListener('click', function () {
-    applyFilter(this.innerText.toLowerCase(), this.innerText);
+    applyFilter(normalizeFilterKey(this.innerText), this.innerText);
   });
 }
 
@@ -498,5 +510,34 @@ for (let i = 0; i < projectPreviewButtons.length; i++) {
     const projectItem = this.closest('[data-filter-item]');
     const img = projectItem ? projectItem.querySelector('.project-img img') : null;
     openImagePreview(img, this);
+  });
+}
+
+const heroNavButtons = document.querySelectorAll('[data-hero-nav]');
+
+for (let i = 0; i < heroNavButtons.length; i++) {
+  heroNavButtons[i].addEventListener('click', function () {
+    const pageName = this.dataset.heroNav;
+    const navLink = findNavLinkByPage(pageName);
+
+    if (navLink) {
+      setActivePage(pageName, navLink);
+    }
+  });
+}
+
+const mapLoadBtn = document.querySelector('[data-map-load]');
+const mapFacade = document.querySelector('[data-map-facade]');
+const mapEmbedFigure = document.querySelector('[data-map-embed]');
+const mapIframe = document.querySelector('[data-map-iframe]');
+
+if (mapLoadBtn && mapIframe && mapEmbedFigure && mapFacade) {
+  mapLoadBtn.addEventListener('click', function () {
+    if (!mapIframe.src) {
+      mapIframe.src = MAP_EMBED_SRC;
+    }
+
+    mapFacade.hidden = true;
+    mapEmbedFigure.hidden = false;
   });
 }

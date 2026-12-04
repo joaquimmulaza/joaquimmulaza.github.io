@@ -44,7 +44,10 @@
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" id="avatar" alt="Joaquim Mulaza" width="80">
+          <picture>
+            <source srcset="./assets/images/my-avatar.webp" type="image/webp">
+            <img src="./assets/images/my-avatar.png" id="avatar" alt="Joaquim Mulaza" width="80" height="80">
+          </picture>
         </figure>
 
         <div class="info-content">
@@ -105,7 +108,7 @@
             <div class="contact-info">
               <p class="contact-title">Aniversário</p>
 
-              <time datetime="1982-06-23">Maio 09, 2001</time>
+              <time datetime="2001-05-09">9 de maio de 2001</time>
             </div>
 
           </li>
@@ -131,25 +134,25 @@
         <ul class="social-list">
 
           <li class="social-item">
-            <a href="https://www.linkedin.com/in/joaquim-mulaza" target="_blank" class="social-link">
+            <a href="https://www.linkedin.com/in/joaquim-mulaza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://github.com/joaquimmulaza" target="_blank" class="social-link">
+            <a href="https://github.com/joaquimmulaza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
               <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://twitter.com/JoaquimMulaza" target="_blank" class="social-link">
+            <a href="https://twitter.com/JoaquimMulaza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter">
               <ion-icon name="logo-twitter"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="assets/cv/CvJoaquim__Mulaza.pdf" target="_blank" class="social-link" title="Baixar CV">
+            <a href="assets/cv/CvJoaquim__Mulaza.pdf" target="_blank" rel="noopener noreferrer" class="social-link" title="Descarregar CV" aria-label="Descarregar CV em PDF">
               CV
             </a>
           </li>
@@ -189,7 +192,7 @@
 
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contato</button>
+            <button class="navbar-link" data-nav-link>Contacto</button>
           </li>
 
         </ul>
@@ -205,6 +208,15 @@
         <header>
           <h2 class="h2 article-title">Sobre Mim</h2>
         </header>
+
+        <section class="hero-cta">
+          <p class="hero-cta__lead">Produtos web e mobile com impacto — do design ao deploy, com agentes de IA no dia a dia.</p>
+          <div class="hero-cta__buttons">
+            <button type="button" class="hero-cta__btn hero-cta__btn--primary" data-hero-nav="projetos">Ver projetos</button>
+            <button type="button" class="hero-cta__btn" data-hero-nav="contacto">Falar comigo</button>
+            <a class="hero-cta__btn hero-cta__btn--ghost" href="assets/cv/CvJoaquim__Mulaza.pdf" target="_blank" rel="noopener noreferrer">Descarregar CV</a>
+          </div>
+        </section>
 
         <section class="about-text">
           <p>
@@ -310,7 +322,10 @@
             <li class="testimonials-item">
               <div class="content-card">
                 <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/euka.png" alt="Euka Tecnology" width="60" loading="lazy">
+                  <picture>
+                    <source srcset="./assets/images/euka.webp" type="image/webp">
+                    <img src="./assets/images/euka.png" alt="Euka Tecnology" width="60" height="60" loading="lazy">
+                  </picture>
                 </figure>
                 <h4 class="h4 testimonials-item-title">Euka Tecnology</h4>
                 <p class="testimonials-text">
@@ -494,7 +509,7 @@
               <span>2026</span>
 
               <p class="timeline-text">
-                Organizei o primeiro meetup da comunidade Cursor em Angola, com uma equipa de <span data-count="7">7</span> pessoas e o apoio da Kinawa e da Acelera Angola. Tivemos <span data-count="143">143</span> inscrições no Luma, <span data-count="40">40</span> pessoas em lista de espera e o evento esgotou.
+                Organizei o primeiro meetup da comunidade Cursor em Angola, com uma equipa de <span data-count="7">0</span> pessoas e o apoio da Kinawa e da Acelera Angola. Tivemos <span data-count="143">0</span> inscrições no Luma, <span data-count="40">0</span> pessoas em lista de espera e o evento esgotou.
               </p>
 
             </li>
@@ -554,7 +569,7 @@
               <span>atual</span>
 
               <p class="timeline-text">
-                Mapeei o código da Boleia num grafo com <span data-count="2596" data-count-format="space-thousands">2&nbsp;596</span> nós, o que reduziu de 569k para 41k os tokens que os agentes leem (14 vezes menos).
+                Mapeei o código da Boleia num grafo com <span data-count="2596" data-count-format="space-thousands">0</span> nós, o que reduziu de 569k para 41k os tokens que os agentes leem (14 vezes menos).
               </p>
 
             </li>
@@ -705,19 +720,11 @@
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Aplicativos</button>
+              <button data-filter-btn>Aplicações</button>
             </li>
 
             <li class="filter-item">
               <button data-filter-btn>Desenvolvimento web</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Design Grafico</button>
             </li>
 
           </ul>
@@ -742,19 +749,11 @@
               </li>
 
               <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Aplicativos</button>
+                <button data-select-item>Aplicações</button>
               </li>
 
               <li class="select-item">
                 <button data-select-item>Desenvolvimento web</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Design Grafico</button>
               </li>
 
             </ul>
@@ -763,7 +762,7 @@
 
           <ul class="project-list">
 
-            <li class="project-item active" data-filter-item data-category="aplicativos"
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
               data-project-desc="PWA de boleias em Luanda que junta passageiros e motoristas que fazem o mesmo caminho."
               data-live-url=""
               data-code-url="https://github.com/joaquimmulaza/boleia">
@@ -776,12 +775,12 @@
                     <ion-icon name="eye-outline"></ion-icon>
                   </span>
 
-                  <img src="./assets/images/projects/boleia.svg" alt="Boleia — PWA de ride-sharing em Luanda" loading="lazy">
+                  <img src="./assets/images/projects/boleia.jpg" alt="Boleia — PWA de boleias em Luanda" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Boleia</h3>
 
-                <p class="project-category">Aplicativos · React, Supabase, Vercel · PWA · IA multi-agente</p>
+                <p class="project-category">Aplicações · React, Supabase, Vercel · PWA · IA multi-agente</p>
 
                 </button>
 
@@ -908,7 +907,7 @@
 
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos"
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
               data-project-desc="Karaokê com letras sincronizadas e análise e tradução de músicas com IA."
               data-live-url=""
               data-code-url="https://github.com/joaquimmulaza/sinfonia_">
@@ -926,7 +925,7 @@
 
                 <h3 class="project-title">Sinfonia</h3>
 
-                <p class="project-category">Aplicativos · React, FastAPI, Gemini</p>
+                <p class="project-category">Aplicações · React, FastAPI, Gemini</p>
 
                 </button>
 
@@ -950,7 +949,7 @@
                     <ion-icon name="eye-outline"></ion-icon>
                   </span>
 
-                  <img src="./assets/images/projects/fardo-fashion.jpg" alt="Fardo Fashion e-commerce" loading="lazy">
+                  <img src="./assets/images/projects/fardo-fashion.svg" alt="Fardo Fashion e-commerce" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Fardo Fashion</h3>
@@ -979,7 +978,7 @@
                     <ion-icon name="eye-outline"></ion-icon>
                   </span>
 
-                  <img src="./assets/images/projects/intranet-soclima.jpg" alt="Intranet Soclima" loading="lazy">
+                  <img src="./assets/images/projects/intranet-soclima.svg" alt="Intranet Soclima" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Intranet Soclima</h3>
@@ -995,7 +994,7 @@
 
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos"
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
               data-project-desc="Aplicação para organizar tarefas."
               data-live-url="https://tasks-app-joaquim.netlify.app/"
               data-code-url="https://github.com/joaquimmulaza/tasks-app">
@@ -1013,7 +1012,7 @@
 
                 <h3 class="project-title">Tasks App</h3>
 
-                <p class="project-category">Aplicativos · React</p>
+                <p class="project-category">Aplicações · React</p>
 
                 </button>
 
@@ -1037,7 +1036,7 @@
                     <ion-icon name="eye-outline"></ion-icon>
                   </span>
 
-                  <img src="./assets/images/projects/auto-excel.jpg" alt="Atualizador de preços e stock" loading="lazy">
+                  <img src="./assets/images/projects/auto-excel.svg" alt="Atualizador de preços e stock" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">auto-excel</h3>
@@ -1082,7 +1081,7 @@
 
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos"
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
               data-project-desc="App de dicionário e tradução para línguas nativas de Angola."
               data-live-url=""
               data-code-url="https://github.com/joaquimmulaza/Yaala">
@@ -1100,7 +1099,7 @@
 
                 <h3 class="project-title">Yaala</h3>
 
-                <p class="project-category">Aplicativos · React Native</p>
+                <p class="project-category">Aplicações · React Native</p>
 
                 </button>
 
@@ -1198,7 +1197,7 @@
 
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos"
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
               data-project-desc="Assistente com IA que explica processos burocráticos em Angola."
               data-live-url="https://kamba-legal-v2.web.app"
               data-code-url="https://github.com/joaquimmulaza/kamba-legal">
@@ -1216,7 +1215,7 @@
 
                 <h3 class="project-title">Kamba Legal</h3>
 
-                <p class="project-category">Aplicativos · React, Gemini, Python</p>
+                <p class="project-category">Aplicações · React, Gemini, Python</p>
 
                 </button>
 
@@ -1227,7 +1226,7 @@
 
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos"
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
               data-project-desc="Calcula os BTU certos a partir do tamanho da divisão, das pessoas, do sol e dos equipamentos."
               data-live-url=""
               data-code-url="https://github.com/joaquimmulaza/simulador-arcondicionado">
@@ -1245,7 +1244,7 @@
 
                 <h3 class="project-title">Simulador ar condicionado</h3>
 
-                <p class="project-category">Aplicativos · React, TypeScript, Vite</p>
+                <p class="project-category">Aplicações · React, TypeScript, Vite</p>
 
                 </button>
 
@@ -1275,17 +1274,23 @@
       -->
 
       <!-- copy:block:contact -->
-      <article class="contact" data-page="contato">
+      <article class="contact" data-page="contacto">
 
         <header>
           <h2 class="h2 article-title">Vamos falar?</h2>
         </header>
 
         <section class="mapbox" data-mapbox>
-          <figure>
+          <div class="map-facade" data-map-facade>
+            <p class="map-facade__text">Luanda (Viana), Angola</p>
+            <button type="button" class="map-facade__btn" data-map-load>Carregar mapa</button>
+          </div>
+          <figure hidden data-map-embed>
             <iframe
-              src="https://www.google.com/maps/d/u/0/embed?mid=1lEAFKWnV9iXI80mk4OyUOfLwWa4&msa=0&ie=UTF8&t=h&ll=-8.83833300000001%2C13.234444000000014&spn=0%2C0&output=embed&z=17"
-              width="400" height="300" loading="lazy"></iframe>
+              title="Mapa — Luanda (Viana)"
+              data-map-iframe
+              width="400" height="300" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </figure>
         </section>
 
@@ -1297,17 +1302,20 @@
 
         <section class="contact-form">
 
-          <h3 class="h3 form-title">Formulário de Contato</h3>
+          <h3 class="h3 form-title">Formulário de contacto</h3>
 
           <form action="#" class="form" data-form>
 
             <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Nome Completo" required data-form-input>
+              <label class="sr-only" for="contact-fullname">Nome completo</label>
+              <input type="text" id="contact-fullname" name="fullname" class="form-input" placeholder="Nome completo" required data-form-input autocomplete="name">
 
-              <input type="email" name="email" class="form-input" placeholder="Email" required data-form-input>
+              <label class="sr-only" for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" class="form-input" placeholder="Email" required data-form-input autocomplete="email">
             </div>
 
-            <textarea name="message" class="form-input" placeholder="Sua Mensagem" required data-form-input></textarea>
+            <label class="sr-only" for="contact-message">Mensagem</label>
+            <textarea id="contact-message" name="message" class="form-input" placeholder="A sua mensagem" required data-form-input></textarea>
 
             <button class="form-btn" type="submit" disabled data-form-btn>
               <ion-icon name="paper-plane"></ion-icon>

@@ -33,6 +33,8 @@
 
   document.querySelectorAll('article > header').forEach((el) => markReveal(el));
 
+  document.querySelectorAll('.hero-cta').forEach((el) => markReveal(el));
+
   document.querySelectorAll('.about-text p').forEach((el, i) => markReveal(el, i));
 
   document.querySelectorAll('.service-item').forEach((el, i) => markReveal(el, i));

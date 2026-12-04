@@ -17,6 +17,9 @@ PROJECTS = [
     ("sertranave", "Sertranave", "React · Vite · TS"),
     ("cotarco", "Cotarco", "React · Laravel · PHP"),
     ("simulador", "Simulador", "React · TypeScript"),
+    ("auto-excel", "auto-excel", "Python · Pandas"),
+    ("fardo-fashion", "Fardo Fashion", "React · Node.js"),
+    ("intranet-soclima", "Intranet Soclima", "Laravel · PHP"),
 ]
 
 

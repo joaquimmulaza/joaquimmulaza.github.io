@@ -22,7 +22,7 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -167,7 +167,8 @@
         - #NAVBAR
       -->
 
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Secções principais">
+        <span class="navbar-indicator" data-nav-indicator aria-hidden="true"></span>
 
         <ul class="navbar-list">
 
@@ -226,10 +227,11 @@
           <ul class="service-list">
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="web design"
+                data-service-fallback="desenvolvimento web"
+                aria-label="Ver projetos de Web design">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
+                <img src="./assets/images/icon-design.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
@@ -239,13 +241,14 @@
                   Interfaces web claras e responsivas, alinhadas à identidade do produto.
                 </p>
               </div>
-
+              </button>
             </li>
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="desenvolvimento web"
+                aria-label="Ver projetos de Desenvolvimento web">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
+                <img src="./assets/images/icon-dev.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
@@ -255,13 +258,14 @@
                   Sites e aplicações com React, Node.js, Supabase, Vercel, PHP/WordPress e lojas WooCommerce.
                 </p>
               </div>
-
+              </button>
             </li>
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="desenvolvimento web"
+                aria-label="Ver projetos relacionados com Bases de dados e UX (filtro Desenvolvimento web)">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
+                <img src="./assets/images/icon-app.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
@@ -271,13 +275,14 @@
                   Modelação e desenvolvimento de bases de dados (MySQL, PostgreSQL/Supabase) e UX design centrado no utilizador.
                 </p>
               </div>
-
+              </button>
             </li>
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="design grafico"
+                aria-label="Ver projetos de Design gráfico">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="camera icon" width="40">
+                <img src="./assets/images/icon-design.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
@@ -287,7 +292,7 @@
                   Identidade visual e peças gráficas com mensagem clara e impacto criativo.
                 </p>
               </div>
-
+              </button>
             </li>
 
           </ul>
@@ -761,14 +766,18 @@
 
           <ul class="project-list">
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/boleia" target="_blank" rel="noopener noreferrer"
-                title="PWA mobile-first: marketplace de ofertas e pedidos de boleia. Equipa multi-agente (PM, engenheiro, revisor, design critic, auditor noturno). Rotas fixas, regresso do passageiro, painel admin, dark mode. LinkedIn: urn:li:activity:7518972573582356480">
+            <li class="project-item active" data-filter-item data-category="aplicativos"
+              data-project-desc="PWA mobile-first: marketplace de ofertas e pedidos de boleia. Equipa multi-agente (PM, engenheiro, revisor, design critic, auditor noturno). Rotas fixas, regresso do passageiro, painel admin, dark mode. LinkedIn: urn:li:activity:7518972573582356480"
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/boleia">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Boleia">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-4.png" alt="Boleia — PWA de ride-sharing em Luanda" loading="lazy">
                 </figure>
@@ -777,17 +786,27 @@
 
                 <p class="project-category">Aplicativos · React, Supabase, Vercel · PWA · IA multi-agente</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Boleia">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://eggiovetti-angola.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Site institucional da empresa Eggiovetti (Angola). React, TypeScript, Vite, Tailwind CSS, Radix UI, formulário EmailJS e mapa Leaflet.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Site institucional da empresa Eggiovetti (Angola). React, TypeScript, Vite, Tailwind CSS, Radix UI, formulário EmailJS e mapa Leaflet."
+              data-live-url="https://eggiovetti-angola.vercel.app"
+              data-code-url="">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Eggiovetti">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-5.png" alt="Eggiovetti — site institucional" loading="lazy">
                 </figure>
@@ -796,17 +815,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, TypeScript, Vite, Tailwind</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Eggiovetti">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://paia-dun.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Mercado da comunidade da UGS (compra e venda entre estudantes). Código: github.com/joaquimmulaza/paia">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Mercado da comunidade da UGS (compra e venda entre estudantes). Código: github.com/joaquimmulaza/paia"
+              data-live-url="https://paia-dun.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/paia">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de PAIÁ">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-3.jpg" alt="PAIÁ — marketplace universitário" loading="lazy">
                 </figure>
@@ -815,17 +844,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, Supabase, TypeScript</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de PAIÁ">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://makini.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Plataforma que liga agricultores a equipamentos e serviços agrícolas. Código: github.com/joaquimmulaza/makini">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Plataforma que liga agricultores a equipamentos e serviços agrícolas. Código: github.com/joaquimmulaza/makini"
+              data-live-url="https://makini.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/makini">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Makini">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-1.jpg" alt="Makini — agronegócio" loading="lazy">
                 </figure>
@@ -834,17 +873,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, Supabase, TypeScript</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Makini">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://ubuntu-analytica.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Landing page com React e backend Convex. Código: github.com/joaquimmulaza/ubuntu-analytica">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Landing page com React e backend Convex. Código: github.com/joaquimmulaza/ubuntu-analytica"
+              data-live-url="https://ubuntu-analytica.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/ubuntu-analytica">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Ubuntu Analytica">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-7.png" alt="Ubuntu Analytica" loading="lazy">
                 </figure>
@@ -853,17 +902,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, Convex, Node.js</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Ubuntu Analytica">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/sinfonia_" target="_blank" rel="noopener noreferrer"
-                title="Karaokê com letras sincronizadas, análise e tradução de músicas via Gemini Audio API.">
+            <li class="project-item active" data-filter-item data-category="aplicativos"
+              data-project-desc="Karaokê com letras sincronizadas, análise e tradução de músicas via Gemini Audio API."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/sinfonia_">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Sinfonia">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-8.jpg" alt="Sinfonia — IA musical" loading="lazy">
                 </figure>
@@ -872,17 +931,27 @@
 
                 <p class="project-category">Aplicativos · React, FastAPI, Gemini</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Sinfonia">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://fardo-fashion-ecommerce.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="E-commerce full-stack. Código: github.com/joaquimmulaza/fardo-fashion-ecommerce">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="E-commerce full-stack. Código: github.com/joaquimmulaza/fardo-fashion-ecommerce"
+              data-live-url="https://fardo-fashion-ecommerce.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/fardo-fashion-ecommerce">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Fardo Fashion">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-5.png" alt="Fardo Fashion e-commerce" loading="lazy">
                 </figure>
@@ -891,17 +960,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, Node.js, MongoDB</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Fardo Fashion">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://intranet-soclima.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Canal de comunicação interno. Código: github.com/joaquimmulaza/intranet-soclima">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Canal de comunicação interno. Código: github.com/joaquimmulaza/intranet-soclima"
+              data-live-url="https://intranet-soclima.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/intranet-soclima">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Intranet Soclima">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-9.png" alt="Intranet Soclima" loading="lazy">
                 </figure>
@@ -910,17 +989,27 @@
 
                 <p class="project-category">Desenvolvimento web · Laravel, PHP, MySQL</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Intranet Soclima">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://tasks-app-joaquim.netlify.app/" target="_blank" rel="noopener noreferrer"
-                title="Organizador de tarefas. Código: github.com/joaquimmulaza/tasks-app">
+            <li class="project-item active" data-filter-item data-category="aplicativos"
+              data-project-desc="Organizador de tarefas. Código: github.com/joaquimmulaza/tasks-app"
+              data-live-url="https://tasks-app-joaquim.netlify.app/"
+              data-code-url="https://github.com/joaquimmulaza/tasks-app">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Tasks App">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-2.png" alt="Tasks App" loading="lazy">
                 </figure>
@@ -929,17 +1018,27 @@
 
                 <p class="project-category">Aplicativos · React</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Tasks App">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://frontend-five-beta-69lrg2w7f9.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Automação de catálogos e preços (Python/Pandas). Código: github.com/joaquimmulaza/auto-excel">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Automação de catálogos e preços (Python/Pandas). Código: github.com/joaquimmulaza/auto-excel"
+              data-live-url="https://frontend-five-beta-69lrg2w7f9.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/auto-excel">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de auto-excel">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-6.png" alt="Atualizador de preços e stock" loading="lazy">
                 </figure>
@@ -948,17 +1047,27 @@
 
                 <p class="project-category">Desenvolvimento web · Python, Pandas, OpenPyXL</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de auto-excel">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://sobaixa.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Aplicação web em produção na Vercel. Código: github.com/joaquimmulaza/sobaixa">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Aplicação web em produção na Vercel. Código: github.com/joaquimmulaza/sobaixa"
+              data-live-url="https://sobaixa.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/sobaixa">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Sobaixa">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-3.png" alt="Sobaixa" loading="lazy">
                 </figure>
@@ -967,17 +1076,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, TypeScript, Vercel</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Sobaixa">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/Yaala" target="_blank" rel="noopener noreferrer"
-                title="App mobile: dicionário e tradutor para línguas nativas de Angola (startup Orange Corners).">
+            <li class="project-item active" data-filter-item data-category="aplicativos"
+              data-project-desc="App mobile: dicionário e tradutor para línguas nativas de Angola (startup Orange Corners)."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/Yaala">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Yaala">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/euka.png" alt="Yaala — línguas de Angola" loading="lazy">
                 </figure>
@@ -986,17 +1105,27 @@
 
                 <p class="project-category">Aplicativos · React Native</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Yaala">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://github.com/joaquimmulaza/mtah2027-possession" target="_blank" rel="noopener noreferrer"
-                title="Palancas — posse de bola a partir de tracking automático (More than a Hack 2027, Fase 1). Pipeline Python determinístico que gera CSV de posse por frame.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Palancas — posse de bola a partir de tracking automático (More than a Hack 2027, Fase 1). Pipeline Python determinístico que gera CSV de posse por frame."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/mtah2027-possession">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Palancas (mtah2027)">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-10.png" alt="mtah2027-possession — Palancas" loading="lazy">
                 </figure>
@@ -1005,17 +1134,27 @@
 
                 <p class="project-category">Desenvolvimento web · Python</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Palancas (mtah2027)">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://github.com/joaquimmulaza/sertranave" target="_blank" rel="noopener noreferrer"
-                title="SPA institucional (React Router): início, quem somos, serviços, política de qualidade, contactos, portos e clientes.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="SPA institucional (React Router): início, quem somos, serviços, política de qualidade, contactos, portos e clientes."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/sertranave">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Sertranave">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-11.png" alt="Sertranave SPA" loading="lazy">
                 </figure>
@@ -1024,17 +1163,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, Vite, TypeScript</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Sertranave">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://github.com/joaquimmulaza/cotarco-revendedores" target="_blank" rel="noopener noreferrer"
-                title="Cotarco Distribuidores: marketplace B2B/B2C Samsung — registo e aprovação de parceiros, catálogo WooCommerce e pagamentos AppyPay/Multicaixa.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Cotarco Distribuidores: marketplace B2B/B2C Samsung — registo e aprovação de parceiros, catálogo WooCommerce e pagamentos AppyPay/Multicaixa."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/cotarco-revendedores">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Cotarco Distribuidores">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-1.jpg" alt="Cotarco Distribuidores" loading="lazy">
                 </figure>
@@ -1043,17 +1192,27 @@
 
                 <p class="project-category">Desenvolvimento web · React, Laravel, PHP</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Cotarco Distribuidores">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://kamba-legal-v2.web.app" target="_blank" rel="noopener noreferrer"
-                title="Assistente digital de processos burocráticos em Angola (chat com Gemini). Código: github.com/joaquimmulaza/kamba-legal">
+            <li class="project-item active" data-filter-item data-category="aplicativos"
+              data-project-desc="Assistente digital de processos burocráticos em Angola (chat com Gemini). Código: github.com/joaquimmulaza/kamba-legal"
+              data-live-url="https://kamba-legal-v2.web.app"
+              data-code-url="https://github.com/joaquimmulaza/kamba-legal">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Kamba Legal">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-7.png" alt="Kamba Legal" loading="lazy">
                 </figure>
@@ -1062,17 +1221,27 @@
 
                 <p class="project-category">Aplicativos · React, Gemini, Python</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Kamba Legal">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/simulador-arcondicionado" target="_blank" rel="noopener noreferrer"
-                title="Simulador de BTU para ar condicionado: calculadora com dimensões da divisão, ocupação, sol e equipamentos.">
+            <li class="project-item active" data-filter-item data-category="aplicativos"
+              data-project-desc="Simulador de BTU para ar condicionado: calculadora com dimensões da divisão, ocupação, sol e equipamentos."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/simulador-arcondicionado">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Simulador ar condicionado">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
                   <img src="./assets/images/project-8.jpg" alt="Simulador ar condicionado" loading="lazy">
                 </figure>
@@ -1081,7 +1250,13 @@
 
                 <p class="project-category">Aplicativos · React, TypeScript, Vite</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Simulador ar condicionado">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
           </ul>
@@ -1155,6 +1330,36 @@
 
 
 
+
+  <dialog class="portfolio-dialog" data-portfolio-dialog aria-labelledby="portfolio-dialog-title">
+
+    <div class="portfolio-dialog__panel" data-dialog-panel>
+
+      <button type="button" class="portfolio-dialog__close" data-dialog-close aria-label="Fechar">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <figure class="portfolio-dialog__media">
+        <img src="" alt="" data-dialog-img width="960" height="540">
+      </figure>
+
+      <div class="portfolio-dialog__body" data-dialog-body hidden>
+        <h2 class="portfolio-dialog__title h2" id="portfolio-dialog-title" data-dialog-title></h2>
+        <p class="portfolio-dialog__stack" data-dialog-stack></p>
+        <p class="portfolio-dialog__desc" data-dialog-desc></p>
+        <div class="portfolio-dialog__actions">
+          <a class="portfolio-dialog__btn portfolio-dialog__btn--primary" data-dialog-live href="#" target="_blank" rel="noopener noreferrer">
+            Ver site
+          </a>
+          <a class="portfolio-dialog__btn portfolio-dialog__btn--ghost" data-dialog-code href="#" target="_blank" rel="noopener noreferrer">
+            Ver código
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </dialog>
 
   <!--
     - custom js link

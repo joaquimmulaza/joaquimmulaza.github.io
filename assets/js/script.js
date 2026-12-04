@@ -221,12 +221,57 @@ for (let i = 0; i < navigationLinks.length; i++) {
   });
 }
 
-// service cards → Projetos + filter (#2)
+// service cards → Projetos + filter (#2) — never navigate to an empty grid
+const populatedCategories = new Set();
+
+for (let i = 0; i < filterItems.length; i++) {
+  const category = filterItems[i].dataset.category;
+  if (category) {
+    populatedCategories.add(category);
+  }
+}
+
+const resolveServiceFilter = function (button) {
+  const candidates = [button.dataset.serviceNav];
+
+  if (button.dataset.serviceFallback) {
+    const fallbacks = button.dataset.serviceFallback.split(',');
+
+    for (let j = 0; j < fallbacks.length; j++) {
+      const trimmed = fallbacks[j].trim();
+      if (trimmed) {
+        candidates.push(trimmed);
+      }
+    }
+  }
+
+  for (let k = 0; k < candidates.length; k++) {
+    if (populatedCategories.has(candidates[k])) {
+      return candidates[k];
+    }
+  }
+
+  return null;
+};
+
 const serviceNavButtons = document.querySelectorAll('[data-service-nav]');
 
 for (let i = 0; i < serviceNavButtons.length; i++) {
-  serviceNavButtons[i].addEventListener('click', function () {
-    const filterValue = this.dataset.serviceNav;
+  const button = serviceNavButtons[i];
+  const resolvedFilter = resolveServiceFilter(button);
+
+  if (!resolvedFilter) {
+    const staticCard = document.createElement('div');
+    staticCard.className = button.className + ' service-card-btn--inactive';
+    staticCard.innerHTML = button.innerHTML;
+    button.replaceWith(staticCard);
+    continue;
+  }
+
+  button.dataset.serviceFilterResolved = resolvedFilter;
+
+  button.addEventListener('click', function () {
+    const filterValue = this.dataset.serviceFilterResolved;
     const projectsNav = findNavLinkByPage('projetos');
 
     if (projectsNav) {

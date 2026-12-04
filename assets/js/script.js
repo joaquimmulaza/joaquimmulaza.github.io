@@ -178,10 +178,21 @@ const updateNavIndicator = function (activeLink) {
 };
 
 const setActivePage = function (targetPageName, clickedLink) {
+  let nextPage = null;
+
   for (let j = 0; j < pages.length; j++) {
     const isMatch = targetPageName === pages[j].dataset.page;
+    if (isMatch) {
+      nextPage = pages[j];
+    }
     pages[j].classList.toggle('active', isMatch);
     navigationLinks[j].classList.toggle('active', isMatch);
+  }
+
+  if (nextPage) {
+    document.dispatchEvent(
+      new CustomEvent('portfolio:page-change', { detail: { page: nextPage } })
+    );
   }
 
   if (clickedLink) {
@@ -284,7 +295,10 @@ for (let i = 0; i < serviceNavButtons.length; i++) {
 
 // shared portfolio dialog — image preview (#1) + project detail (#3)
 const portfolioDialog = document.querySelector('[data-portfolio-dialog]');
+const dialogPanel = document.querySelector('[data-dialog-panel]');
 const dialogCloseBtn = document.querySelector('[data-dialog-close]');
+const DIALOG_EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+const DIALOG_EASE_IN = 'cubic-bezier(0.55, 0, 1, 0.45)';
 const dialogImg = document.querySelector('[data-dialog-img]');
 const dialogBody = document.querySelector('[data-dialog-body]');
 const dialogTitle = document.querySelector('[data-dialog-title]');
@@ -295,7 +309,7 @@ const dialogCode = document.querySelector('[data-dialog-code]');
 
 let dialogReturnFocus = null;
 
-const closePortfolioDialog = function () {
+const finishDialogClose = function () {
   if (!portfolioDialog) {
     return;
   }
@@ -303,6 +317,7 @@ const closePortfolioDialog = function () {
   if (portfolioDialog.open) {
     portfolioDialog.close();
   }
+
   portfolioDialog.classList.remove('portfolio-dialog--image');
 
   if (dialogReturnFocus && typeof dialogReturnFocus.focus === 'function') {
@@ -312,6 +327,27 @@ const closePortfolioDialog = function () {
   dialogReturnFocus = null;
 };
 
+const closePortfolioDialog = function () {
+  if (!portfolioDialog || !portfolioDialog.open) {
+    return;
+  }
+
+  if (prefersReducedMotion || !dialogPanel || typeof dialogPanel.animate !== 'function') {
+    finishDialogClose();
+    return;
+  }
+
+  const animation = dialogPanel.animate(
+    [
+      { opacity: 1, transform: 'scale(1) translateY(0)' },
+      { opacity: 0, transform: 'scale(0.97) translateY(10px)' },
+    ],
+    { duration: 180, easing: DIALOG_EASE_IN, fill: 'both' }
+  );
+
+  animation.onfinish = finishDialogClose;
+};
+
 const openPortfolioDialog = function () {
   if (!portfolioDialog) {
     return;
@@ -319,6 +355,16 @@ const openPortfolioDialog = function () {
 
   if (typeof portfolioDialog.showModal === 'function') {
     portfolioDialog.showModal();
+  }
+
+  if (!prefersReducedMotion && dialogPanel && typeof dialogPanel.animate === 'function') {
+    dialogPanel.animate(
+      [
+        { opacity: 0, transform: 'scale(0.94) translateY(16px)' },
+        { opacity: 1, transform: 'scale(1) translateY(0)' },
+      ],
+      { duration: 320, easing: DIALOG_EASE_OUT, fill: 'both' }
+    );
   }
 
   dialogCloseBtn.focus();

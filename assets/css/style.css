@@ -2290,4 +2290,137 @@ html.is-ready .main-content {
     transform: none;
     transition: none;
   }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ambient-bg {
+    animation: none !important;
+  }
+}
+
+/*-----------------------------------*\
+  #MOTION — scroll reveal, ambience, page enter
+\*-----------------------------------*/
+
+.ambient-bg {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 20% 15%, hsla(42, 92%, 58%, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 70%, hsla(228, 80%, 56%, 0.12), transparent 62%);
+  animation: ambient-drift 26s var(--ease-in-out) infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.85; }
+  to { transform: translate3d(2%, 2%, 0) scale(1.06); opacity: 1; }
+}
+
+main,
+.portfolio-dialog {
+  position: relative;
+  z-index: 1;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.985);
+  transition:
+    opacity 560ms var(--ease-out),
+    transform 560ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes page-enter-keyframes {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+article.page-enter {
+  animation: page-enter-keyframes 280ms var(--ease-out) both;
+}
+
+.project-card {
+  transition:
+    transform 280ms var(--ease-out),
+    box-shadow 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .has-pointer-glow .project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+    background: radial-gradient(
+      520px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+      hsla(42, 92%, 58%, 0.2),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-ui) var(--ease-out);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .has-pointer-glow .project-card:hover::after {
+    opacity: 1;
+  }
+}
+
+.tap-feedback {
+  transform: scale(0.98);
+  transition: transform 160ms var(--ease-out);
+}
+
+.timeline-item.is-revealed::after {
+  animation: timeline-dot-pop 420ms var(--ease-out) both;
+}
+
+@keyframes timeline-dot-pop {
+  from { transform: scale(0.6); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+html.intro-pending .sidebar {
+  transform: translate3d(0, 24px, 0) scale(0.98);
+}
+
+html.is-ready .sidebar {
+  transition:
+    transform 620ms var(--ease-out),
+    opacity 480ms var(--ease-out);
+}
+
+html.is-ready .navbar {
+  animation: nav-drop 520ms var(--ease-out) 120ms both;
+}
+
+@keyframes nav-drop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

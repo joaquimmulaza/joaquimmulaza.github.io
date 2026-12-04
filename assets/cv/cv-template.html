@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV — Joaquim Mulaza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", sans-serif;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      color: #2c2c2c;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    .header {
+      background: linear-gradient(135deg, #1e4f8c 0%, #2563a8 55%, #1a4678 100%);
+      color: #fff;
+      padding: 12px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-icon {
+      width: 40px; height: 40px;
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .header-titles { flex: 1; text-align: right; }
+    .header-titles h1 { font-size: 21pt; font-weight: 700; line-height: 1.05; }
+    .header-titles .role {
+      color: #f4c430;
+      font-weight: 600;
+      font-size: 9pt;
+      letter-spacing: 0.32em;
+      margin-top: 3px;
+    }
+    .header-study {
+      color: #fff;
+      font-size: 7.4pt;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-top: 5px;
+      max-width: 280px;
+      margin-left: auto;
+    }
+    .header-atom { width: 44px; height: 44px; flex-shrink: 0; }
+    .body {
+      display: grid;
+      grid-template-columns: 58% 42%;
+      min-height: 218mm;
+      position: relative;
+    }
+    .main { padding: 12px 16px 95px 18px; z-index: 1; }
+    .sidebar { padding: 12px 14px 95px 10px; z-index: 1; }
+    .swoosh {
+      position: absolute; top: 0; right: 0; width: 46%; height: 80%;
+      z-index: 0; pointer-events: none;
+    }
+    h2.section {
+      color: #1e4f8c;
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin: 8px 0 5px;
+    }
+    h2.section:first-child { margin-top: 0; }
+    .job { margin-bottom: 7px; }
+    .job-title { font-weight: 600; font-size: 8.8pt; }
+    .job-meta { font-size: 7.8pt; color: #555; margin-bottom: 1px; }
+    p { text-align: justify; }
+    ul.skills { list-style: none; font-size: 8.2pt; line-height: 1.5; }
+    ul.skills li::before { content: "• "; color: #c94b6a; font-weight: 700; }
+    .project-line { margin-bottom: 3px; }
+    .edu-title { font-weight: 600; }
+    .footer {
+      position: absolute; bottom: 0; right: 0; width: 62%;
+      background: #1a365d; color: #fff;
+      padding: 12px 18px 14px 26px;
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 2; font-size: 7.6pt; line-height: 1.6;
+    }
+    .footer-row { display: flex; gap: 8px; margin-bottom: 1px; }
+    .footer-row span.icon { width: 14px; text-align: center; }
+    a { color: #1e4f8c; }
+    .page-2 .main, .page-2 .sidebar { padding-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <header class="header">
+      <div class="header-icon">&lt;/&gt;</div>
+      <div class="header-titles">
+        <h1>JOAQUIM MULAZA</h1>
+        <p class="role">D E V E L O P E R &nbsp; F U L L &nbsp; S T A C K</p>
+        <p class="header-study">Atualmente a frequentar Engenharia Informática na Universidade Gregório Semedo (UGS)</p>
+      </div>
+      <svg class="header-atom" viewBox="0 0 64 64"><circle cx="32" cy="32" r="4" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#fff" stroke-width="1.5" transform="rotate(25 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#fff" stroke-width="1.5" transform="rotate(-25 32 32)"/></svg>
+    </header>
+    <div class="body">
+      <svg class="swoosh" viewBox="0 0 400 700" preserveAspectRatio="none"><path d="M80 0 Q280 120 360 280 T320 620 Q200 680 40 700 L400 700 L400 0 Z" fill="#f06e8a" opacity="0.92"/><path d="M120 40 Q300 180 340 320 T280 640 Q180 660 60 680 L400 680 L400 0 Z" fill="#b8b8b8" opacity="0.35"/></svg>
+      <div class="main">
+        <h2 class="section">RESUMO</h2>
+        <p>
+          <strong>Atualmente a frequentar Engenharia Informática na Universidade Gregório Semedo (UGS).</strong>
+          Desenvolvedor full-stack em Luanda (Viana). Cotarco Tecnologias, Lda (jan. 2024 — atual, PHP e WordPress);
+          NeedHere, remoto (jul. 2022 — set. 2025, Armação dos Búzios, Brasil): web e mobile, mobilidade e rede social
+          (React Native, MySQL). Freelance front-end/back-end (2019 — 2020). Web design, desenvolvimento web, bases de dados,
+          UX e design gráfico.
+        </p>
+        <h2 class="section">EXPERIÊNCIA</h2>
+        <div class="job">
+          <p class="job-title">Cotarco Tecnologias, Lda — Desenvolvedor full stack</p>
+          <p class="job-meta">jan. 2024 — atual</p>
+          <p>PHP, WordPress.</p>
+        </div>
+        <div class="job">
+          <p class="job-title">NeedHere — Desenvolvedor full stack (remoto)</p>
+          <p class="job-meta">jul. 2022 — set. 2025 · Armação dos Búzios, Brasil</p>
+          <p>Web e mobile: aplicativo de mobilidade e rede social. React Native, MySQL.</p>
+        </div>
+        <div class="job">
+          <p class="job-title">Freelance — Desenvolvedor web front-end / back-end</p>
+          <p class="job-meta">2019 — 2020</p>
+        </div>
+        <h2 class="section">PROJETOS EM DESTAQUE</h2>
+        <div class="project-line"><strong>Boleia</strong> — PWA mobile-first (marketplace de ofertas/pedidos de boleia). React, Supabase, Vercel. Equipa IA: PM, engenheiro, revisor, crítico de design, auditor noturno.</div>
+        <div class="project-line"><strong>PAIÁ</strong> · <strong>Makini</strong> · <strong>Ubuntu Analytica</strong> · <strong>Sinfonia</strong> · <strong>Fardo Fashion</strong> · <strong>Intranet Soclima</strong> · <strong>Tasks App</strong> · <strong>auto-excel</strong> · <strong>Sobaixa</strong> · <strong>Yaala</strong></div>
+        <div class="project-line"><strong>Eggiovetti</strong> (site institucional, Angola) · <strong>Palancas (mtah2027-possession)</strong> · <strong>Sertranave</strong> · <strong>Cotarco Distribuidores</strong> · <strong>Kamba Legal</strong> · <strong>Simulador ar condicionado</strong></div>
+      </div>
+      <aside class="sidebar">
+        <h2 class="section">OBJECTIVO</h2>
+        <p>Construir produtos web e mobile com impacto, combinando engenharia, UX e design — em Angola e em mercados remotos/internacionais.</p>
+        <h2 class="section">FORMAÇÃO</h2>
+        <p class="edu-title">Universidade Gregório Semedo</p>
+        <p>Licenciatura em Engenharia Informática</p>
+        <p>out. 2026 — atual</p>
+        <p style="margin-top:6px" class="edu-title">IMPS — Instituto Médio Politécnico Smartbits</p>
+        <p>Ensino médio, curso técnico (Developer)</p>
+        <p>2020 — 2021</p>
+        <h2 class="section">IDIOMAS</h2>
+        <p>Português (nativo)</p>
+        <p>Inglês (básico)</p>
+        <h2 class="section">HABILIDADES</h2>
+        <ul class="skills">
+          <li>Web design · UX design</li>
+          <li>HTML, CSS, JavaScript, TypeScript</li>
+          <li>React, React Native, Node.js</li>
+          <li>PHP, WordPress / WooCommerce, Laravel</li>
+          <li>MySQL, Supabase / PostgreSQL</li>
+          <li>Vercel · Git · Figma</li>
+          <li>Python, Pandas</li>
+        </ul>
+      </aside>
+      <footer class="footer">
+        <div class="footer-row"><span class="icon">☎</span><span>+244 923766405</span></div>
+        <div class="footer-row"><span class="icon">✉</span><span>joaquimmulazadev@gmail.com</span></div>
+        <div class="footer-row"><span class="icon">⌘</span><span>github.com/joaquimmulaza</span></div>
+        <div class="footer-row"><span class="icon">in</span><span>linkedin.com/in/joaquim-mulaza</span></div>
+        <div class="footer-row"><span class="icon">⌖</span><span>Luanda (Viana), Angola</span></div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="page page-2">
+    <header class="header">
+      <div class="header-icon">&lt;/&gt;</div>
+      <div class="header-titles">
+        <h1>JOAQUIM MULAZA</h1>
+        <p class="role">C O M U N I D A D E &nbsp; E &nbsp; C O N Q U I S T A S</p>
+      </div>
+      <svg class="header-atom" viewBox="0 0 64 64"><circle cx="32" cy="32" r="4" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#fff" stroke-width="1.5" transform="rotate(25 32 32)"/></svg>
+    </header>
+    <div class="body page-2">
+      <svg class="swoosh" viewBox="0 0 400 700" preserveAspectRatio="none"><path d="M80 0 Q280 120 360 280 T320 620 Q200 680 40 700 L400 700 L400 0 Z" fill="#f06e8a" opacity="0.92"/></svg>
+      <div class="main">
+        <h2 class="section">CONQUISTAS</h2>
+        <div class="job">
+          <p class="job-title">Hackathon Timbuktoo — vencedor (equipa)</p>
+          <p class="job-meta">2026</p>
+          <p>Marketplace digital que liga agricultores a equipamentos, transporte e serviços.</p>
+        </div>
+        <div class="job">
+          <p class="job-title">Café Cursor Luanda</p>
+          <p class="job-meta">2026</p>
+          <p>Primeiro meetup da comunidade Cursor em Angola; equipa organizadora de 7 pessoas. Parceiros Kinawa (media) e Acelera Angola (logística). 143 inscrições no Luma, lista de espera de 40 pessoas, esgotado. Endosso público do Founder Institute Angola.</p>
+        </div>
+        <div class="job">
+          <p class="job-title">Fórum Cursor</p>
+          <p class="job-meta">Atual</p>
+          <p>Ajuda a outros utilizadores a configurar MCP no Cursor.</p>
+        </div>
+        <h2 class="section">BOLEIA</h2>
+        <div class="job">
+          <p>Nascida de um contrato partilhado no trajeto casa-trabalho. Funcionalidades: rotas fixas com moradas validadas, fluxo de regresso do passageiro, painel admin de resolução manual, modo escuro.</p>
+        </div>
+        <div class="job">
+          <p class="job-title">Equipa de agentes de IA</p>
+          <p>PM, engenheiro (agentes cloud Cursor), revisor de código, crítico de design, auditor noturno; produto e merge a cargo do autor.</p>
+        </div>
+        <div class="job">
+          <p class="job-title">Graphify (grafo de código)</p>
+          <p>2&nbsp;596 nós, 8&nbsp;216 arestas. Tokens: 569k → 41k (14×, −93%); melhor caso 98k → 1,4k (68×). 9 dos últimos 10 PRs com secção de impacto gerada do grafo.</p>
+        </div>
+        <h2 class="section">OUTROS</h2>
+        <div class="job">
+          <p class="job-title">Hackathon LISPA HACK — 2.º lugar (2023)</p>
+        </div>
+        <div class="job">
+          <p class="job-title">Orange Corners (2022) — startup Yaala</p>
+        </div>
+        <h2 class="section">RECOMENDAÇÃO</h2>
+        <p><strong>Euka Tecnology</strong> (cliente, jun. 2023): «Um jovem determinado e gosta de fazer acontecer as coisas. Programador e designer gráfico.»</p>
+      </div>
+      <aside class="sidebar">
+        <h2 class="section">LINKS</h2>
+        <p>github.com/joaquimmulaza</p>
+        <p>linkedin.com/in/joaquim-mulaza</p>
+        <p>joaquimmulaza.github.io</p>
+        <p style="margin-top:10px;font-size:7.5pt">Boleia (LinkedIn):<br/>linkedin.com/feed/update/urn:li:activity:7518972573582356480/</p>
+        <p style="margin-top:8px;font-size:7.5pt">Café Cursor recap:<br/>linkedin.com/feed/update/urn:li:activity:7501213616935829504/</p>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

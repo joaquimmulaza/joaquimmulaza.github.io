@@ -354,6 +354,15 @@ main {
   border-radius: 8px;
 }
 
+.info-content .study-line {
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-400);
+  line-height: 1.45;
+  margin-top: 10px;
+  max-width: 200px;
+}
+
 .info_more-btn {
   position: absolute;
   top: -15px;
@@ -605,6 +614,28 @@ main {
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.testimonials--single .testimonials-list {
+  overflow-x: visible;
+  padding-bottom: 25px;
+}
+
+.testimonials--single .testimonials-item {
+  min-width: 100%;
+}
+
+.testimonials--single .testimonials-text {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.testimonials-meta {
+  display: block;
+  margin-top: 8px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
 }
 
 

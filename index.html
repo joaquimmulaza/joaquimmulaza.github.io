@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joaquim Mulaza · Desenvolvedor Full-Stack</title>
+  <title>Joaquim Mulaza · Desenvolvedor full-stack</title>
 
   <!--
     - favicon
@@ -22,11 +22,13 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
+  <!-- copy:block:* — copy v1 (copywriter) -->
   <!--
     - #MAIN
   -->
@@ -42,25 +44,28 @@
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" id="avatar" alt="Joaquim Mulaza" width="80">
+          <picture>
+            <source srcset="./assets/images/my-avatar.webp" type="image/webp">
+            <img src="./assets/images/my-avatar.png" id="avatar" alt="Joaquim Mulaza" width="80" height="80">
+          </picture>
         </figure>
 
         <div class="info-content">
           <h1 class="name" title="Joaquim João José Mulaza">Joaquim Mulaza</h1>
 
-          <p class="title">Desenvolvedor web full-stack</p>
-          <p class="study-line">Atualmente a frequentar Engenharia Informática na Universidade Gregório Semedo (UGS)</p>
+          <p class="title">Desenvolvedor full-stack</p>
+          <p class="study-line">Crio produtos web e mobile, do design ao deploy, com agentes de IA no dia a dia.</p>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Mostrar Contatos</span>
+        <button class="info_more-btn" type="button" data-sidebar-btn aria-controls="sidebar-details" aria-expanded="false">
+          <span>Ver contactos</span>
 
           <ion-icon name="chevron-down"></ion-icon>
         </button>
 
       </div>
 
-      <div class="sidebar-info_more">
+      <div class="sidebar-info_more" id="sidebar-details">
 
         <div class="separator"></div>
 
@@ -103,7 +108,7 @@
             <div class="contact-info">
               <p class="contact-title">Aniversário</p>
 
-              <time datetime="1982-06-23">Maio 09, 2001</time>
+              <time datetime="2001-05-09">9 de maio de 2001</time>
             </div>
 
           </li>
@@ -129,25 +134,25 @@
         <ul class="social-list">
 
           <li class="social-item">
-            <a href="https://www.linkedin.com/in/joaquim-mulaza" target="_blank" class="social-link">
+            <a href="https://www.linkedin.com/in/joaquim-mulaza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://github.com/joaquimmulaza" target="_blank" class="social-link">
+            <a href="https://github.com/joaquimmulaza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
               <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="https://twitter.com/JoaquimMulaza" target="_blank" class="social-link">
+            <a href="https://twitter.com/JoaquimMulaza" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter">
               <ion-icon name="logo-twitter"></ion-icon>
             </a>
           </li>
 
           <li class="social-item">
-            <a href="assets/cv/CvJoaquim__Mulaza.pdf" target="_blank" class="social-link" title="Baixar CV">
+            <a href="assets/cv/CvJoaquim__Mulaza.pdf" target="_blank" rel="noopener noreferrer" class="social-link" title="Descarregar CV" aria-label="Descarregar CV em PDF">
               CV
             </a>
           </li>
@@ -167,7 +172,8 @@
         - #NAVBAR
       -->
 
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Secções principais">
+        <span class="navbar-indicator" data-nav-indicator aria-hidden="true"></span>
 
         <ul class="navbar-list">
 
@@ -186,7 +192,7 @@
 
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contato</button>
+            <button class="navbar-link" data-nav-link>Contacto</button>
           </li>
 
         </ul>
@@ -203,14 +209,22 @@
           <h2 class="h2 article-title">Sobre Mim</h2>
         </header>
 
+        <section class="hero-cta">
+          <p class="hero-cta__lead">Produtos web e mobile com impacto — do design ao deploy, com agentes de IA no dia a dia.</p>
+          <div class="hero-cta__buttons">
+            <button type="button" class="hero-cta__btn hero-cta__btn--primary" data-hero-nav="projetos">Ver projetos</button>
+            <button type="button" class="hero-cta__btn" data-hero-nav="contacto">Falar comigo</button>
+            <a class="hero-cta__btn hero-cta__btn--ghost" href="assets/cv/CvJoaquim__Mulaza.pdf" target="_blank" rel="noopener noreferrer">Descarregar CV</a>
+          </div>
+        </section>
+
         <section class="about-text">
           <p>
-            <strong>Atualmente a frequentar Engenharia Informática na Universidade Gregório Semedo (UGS).</strong>
-            Desenvolvedor full-stack baseado em Luanda (Viana), Angola. Na Cotarco Tecnologias, Lda (jan. 2024 — atual) trabalho com PHP e WordPress; na NeedHere (remoto, jul. 2022 — set. 2025) desenvolvi web e mobile — aplicativo de mobilidade e rede social — com React Native e MySQL. Também atuei como freelancer front-end/back-end (2019 — 2020).
+            Sou desenvolvedor full-stack em Luanda (Viana). Trabalho com JavaScript, React, React Native, Node.js, PHP/WordPress, MySQL e Supabase. Desde janeiro de 2024 estou na Cotarco Tecnologias e, antes disso, passei três anos na NeedHere a construir uma app de mobilidade e uma rede social. Desde outubro de 2026 estudo Engenharia Informática na Universidade Gregório Semedo.
           </p>
 
           <p>
-            Aberto a trabalho remoto e oportunidades na Europa. Ofereço web design, desenvolvimento web, desenvolvimento de bases de dados, UX design e design gráfico. Desde out. 2026 curso licenciatura em Engenharia Informática na Universidade Gregório Semedo. Construo diariamente com agentes de IA (Cursor, Claude Code, MCP), incluindo o projeto Boleia com equipa multi-agente.
+            Trabalho todos os dias com agentes de IA (Cursor, Claude Code e MCP) e é assim que construo a Boleia, uma PWA de boleias em Luanda para estudantes e trabalhadores. Estou aberto a trabalho remoto e a oportunidades na Europa.
           </p>
         </section>
 
@@ -226,68 +240,72 @@
           <ul class="service-list">
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="web design"
+                data-service-fallback="desenvolvimento web"
+                aria-label="Ver projetos de Web design">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
+                <img src="./assets/images/icon-design.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Web design</h4>
 
                 <p class="service-item-text">
-                  Interfaces web claras e responsivas, alinhadas à identidade do produto.
+                  Interfaces claras e responsivas, pensadas para quem as vai usar.
                 </p>
               </div>
-
+              </button>
             </li>
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="desenvolvimento web"
+                aria-label="Ver projetos de Desenvolvimento web">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
+                <img src="./assets/images/icon-dev.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Desenvolvimento web</h4>
 
                 <p class="service-item-text">
-                  Sites e aplicações com React, Node.js, Supabase, Vercel, PHP/WordPress e lojas WooCommerce.
+                  Sites, aplicações e lojas online com React, Node.js, Supabase, PHP/WordPress e WooCommerce.
                 </p>
               </div>
-
+              </button>
             </li>
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="desenvolvimento web"
+                aria-label="Ver projetos relacionados com Bases de dados e UX (filtro Desenvolvimento web)">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
+                <img src="./assets/images/icon-app.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Bases de dados &amp; UX</h4>
 
                 <p class="service-item-text">
-                  Modelação e desenvolvimento de bases de dados (MySQL, PostgreSQL/Supabase) e UX design centrado no utilizador.
+                  Modelo dados em MySQL e PostgreSQL e desenho fluxos simples para o utilizador.
                 </p>
               </div>
-
+              </button>
             </li>
 
             <li class="service-item">
-
+              <button type="button" class="service-card-btn" data-service-nav="design grafico"
+                aria-label="Ver projetos de Design gráfico">
               <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg" alt="camera icon" width="40">
+                <img src="./assets/images/icon-design.svg" alt="" width="40">
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Designer gráfico</h4>
+                <h4 class="h4 service-item-title">Design gráfico</h4>
 
                 <p class="service-item-text">
-                  Identidade visual e peças gráficas com mensagem clara e impacto criativo.
+                  Identidade visual e peças gráficas com uma mensagem clara.
                 </p>
               </div>
-
+              </button>
             </li>
 
           </ul>
@@ -304,7 +322,10 @@
             <li class="testimonials-item">
               <div class="content-card">
                 <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/euka.png" alt="Euka Tecnology" width="60" loading="lazy">
+                  <picture>
+                    <source srcset="./assets/images/euka.webp" type="image/webp">
+                    <img src="./assets/images/euka.png" alt="Euka Tecnology" width="60" height="60" loading="lazy">
+                  </picture>
                 </figure>
                 <h4 class="h4 testimonials-item-title">Euka Tecnology</h4>
                 <p class="testimonials-text">
@@ -355,6 +376,7 @@
         - #RESUME
       -->
 
+      <!-- copy:block:resume -->
       <article class="resume" data-page="resumo">
 
         <header>
@@ -380,7 +402,7 @@
               <span>out. 2026 — atual</span>
 
               <p class="timeline-text">
-                Licenciatura em Engenharia Informática, Luanda.
+                Licenciatura em Engenharia Informática, em Luanda.
               </p>
 
             </li>
@@ -392,7 +414,7 @@
               <span>2020 — 2021</span>
 
               <p class="timeline-text">
-                Ensino médio, curso técnico (Developer).
+                Ensino médio técnico, curso de Developer.
               </p>
 
             </li>
@@ -413,35 +435,21 @@
             <li class="timeline-item">
 
               <h4 class="h4 timeline-item-title">Cotarco Tecnologias, Lda</h4>
-              <span>Desenvolvedor full stack</span>
-              <span>jan. 2024 — atual</span>
+              <span>Desenvolvedor full-stack · jan. 2024 — atual</span>
 
               <p class="timeline-text">
-                Desenvolvimento full-stack com PHP e WordPress.
-              </p> <br>
+                Desenvolvo e mantenho sites e plataformas da empresa em PHP e WordPress.
+              </p>
 
             </li>
 
             <li class="timeline-item">
 
               <h4 class="h4 timeline-item-title">NeedHere</h4>
-              <span>Desenvolvedor full stack · remoto</span>
-              <span>jul. 2022 — set. 2025 · Armação dos Búzios, Brasil</span>
+              <span>Desenvolvedor full-stack, remoto · jul. 2022 — set. 2025</span>
 
               <p class="timeline-text">
-                Web e mobile: aplicativo de mobilidade e rede social. React Native e MySQL.
-              </p> <br>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Freelance</h4>
-              <span>Desenvolvedor web front-end / back-end</span>
-              <span>2019 — 2020</span>
-
-              <p class="timeline-text">
-                Projetos web para clientes em regime freelance.
+                Desenvolvi a versão web e mobile de uma app de mobilidade e de uma rede social, com React Native e MySQL.
               </p>
 
             </li>
@@ -449,35 +457,21 @@
             <li class="timeline-item">
 
               <h4 class="h4 timeline-item-title">ZonaLink</h4>
-              <span>Desenvolvedor Web</span>
-              <span>2023 · 4 meses</span>
+              <span>Desenvolvedor web · 2023, 4 meses</span>
 
               <p class="timeline-text">
-                Plataforma de freelancers: PHP, JavaScript, Laravel, MySQL e gestão de hospedagem (cPanel).
+                Trabalhei numa plataforma de freelancers com PHP, Laravel, JavaScript e MySQL, incluindo a gestão do alojamento em cPanel.
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Hackathon LISPA HACK — Acelera Angola</h4>
-
-              <span>2023 · 2.º lugar</span>
-
-              <p class="timeline-text">
-                Intermediadora de seguros com IA (4 dias de hackathon).
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Incubadora Orange Corners</h4>
-
-              <span>2022</span>
+              <h4 class="h4 timeline-item-title">Freelancer</h4>
+              <span>Desenvolvedor web front-end e back-end · 2019 — 2020</span>
 
               <p class="timeline-text">
-                Programa da Embaixada dos Países Baixos; fundação da startup Yaala (línguas nativas de Angola).
+                Fiz projetos web à medida para clientes.
               </p>
 
             </li>
@@ -500,10 +494,10 @@
 
               <h4 class="h4 timeline-item-title">Hackathon Timbuktoo</h4>
 
-              <span>2026 · vencedor (equipa)</span>
+              <span>2026, equipa vencedora</span>
 
               <p class="timeline-text">
-                Marketplace digital que liga agricultores a equipamentos, transporte e serviços.
+                Criámos um marketplace digital que liga agricultores a equipamentos, transporte e serviços.
               </p>
 
             </li>
@@ -515,8 +509,7 @@
               <span>2026</span>
 
               <p class="timeline-text">
-                Organizei o primeiro meetup da comunidade Cursor em Angola, com equipa organizadora de 7 pessoas. Parceiros: Kinawa (media) e Acelera Angola (logística). 143 inscrições no Luma, lista de espera de 40 pessoas e evento esgotado. Endosso público do Founder Institute Angola.
-                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7501213616935829504/" target="_blank" rel="noopener noreferrer"> Recap no LinkedIn</a>.
+                Organizei o primeiro meetup da comunidade Cursor em Angola, com uma equipa de <span data-count="7">7</span> pessoas e o apoio da Kinawa e da Acelera Angola. Tivemos <span data-count="143">143</span> inscrições no Luma, <span data-count="40">40</span> pessoas em lista de espera e o evento esgotou.
               </p>
 
             </li>
@@ -525,35 +518,58 @@
 
               <h4 class="h4 timeline-item-title">Fórum da comunidade Cursor</h4>
 
-              <span>Atual</span>
+              <span>atual</span>
 
               <p class="timeline-text">
-                Participação ativa no fórum, ajudando outros utilizadores a configurar MCP no Cursor.
+                Ajudo outros utilizadores a configurar MCP no Cursor.
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Boleia — equipa de agentes de IA</h4>
+              <h4 class="h4 timeline-item-title">Hackathon LISPA HACK, Acelera Angola</h4>
 
-              <span>Atual</span>
+              <span>2023, 2.º lugar</span>
 
               <p class="timeline-text">
-                PWA mobile-first (marketplace de ofertas e pedidos de boleia), nascida de um contrato partilhado no trajeto casa-trabalho. Equipa: PM, engenheiro (agentes cloud Cursor), revisor de código, crítico de design e auditor noturno — eu decido produto e faço merge. Funcionalidades: rotas fixas com moradas validadas, fluxo de regresso do passageiro, painel admin de resolução manual e modo escuro.
-                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7518972573582356480/" target="_blank" rel="noopener noreferrer"> Lançamento no LinkedIn</a>.
+                Em 4 dias, desenvolvemos uma intermediadora de seguros com IA.
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Boleia — Graphify</h4>
+              <h4 class="h4 timeline-item-title">Incubadora Orange Corners</h4>
 
-              <span>Atual</span>
+              <span>2022</span>
 
               <p class="timeline-text">
-                Grafo de código com 2&nbsp;596 nós e 8&nbsp;216 arestas: tokens lidos pelos agentes de 569k para 41k (14× menos, −93%); melhor caso de 98k para 1,4k (68× menos). 9 dos últimos 10 PRs incluem secção de impacto gerada a partir do grafo.
+                Programa da Embaixada dos Países Baixos, onde fundei a Yaala, uma startup de línguas nativas de Angola.
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Boleia, equipa de agentes de IA</h4>
+
+              <span>atual</span>
+
+              <p class="timeline-text">
+                Construo a Boleia com uma equipa de agentes de IA: PM, engenheiro, revisor de código, crítico de design e auditor noturno. Eu decido o produto e aprovo cada merge.
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Boleia, Graphify</h4>
+
+              <span>atual</span>
+
+              <p class="timeline-text">
+                Mapeei o código da Boleia num grafo com <span data-count="2596" data-count-format="space-thousands">2&nbsp;596</span> nós, o que reduziu de 569k para 41k os tokens que os agentes leem (14 vezes menos).
               </p>
 
             </li>
@@ -582,7 +598,7 @@
 
         <section class="skill">
 
-          <h3 class="h3 skills-title">Minhas Habilidades</h3>
+          <h3 class="h3 skills-title">Competências</h3>
 
           <ul class="skills-list content-card">
             <li class="skills-item">
@@ -688,6 +704,7 @@
         - #PORTFOLIO
       -->
 
+      <!-- copy:block:projects -->
       <article class="portfolio" data-page="projetos">
 
         <header>
@@ -703,19 +720,11 @@
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>Web design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Aplicativos</button>
+              <button data-filter-btn>Aplicações</button>
             </li>
 
             <li class="filter-item">
               <button data-filter-btn>Desenvolvimento web</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Design Grafico</button>
             </li>
 
           </ul>
@@ -740,19 +749,11 @@
               </li>
 
               <li class="select-item">
-                <button data-select-item>Web design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Aplicativos</button>
+                <button data-select-item>Aplicações</button>
               </li>
 
               <li class="select-item">
                 <button data-select-item>Desenvolvimento web</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Design Grafico</button>
               </li>
 
             </ul>
@@ -761,327 +762,497 @@
 
           <ul class="project-list">
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/boleia" target="_blank" rel="noopener noreferrer"
-                title="PWA mobile-first: marketplace de ofertas e pedidos de boleia. Equipa multi-agente (PM, engenheiro, revisor, design critic, auditor noturno). Rotas fixas, regresso do passageiro, painel admin, dark mode. LinkedIn: urn:li:activity:7518972573582356480">
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
+              data-project-desc="PWA de boleias em Luanda que junta passageiros e motoristas que fazem o mesmo caminho."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/boleia">
 
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Boleia">
+
+                <figure class="project-img project-img--top">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-4.png" alt="Boleia — PWA de ride-sharing em Luanda" loading="lazy">
+                  <img src="./assets/images/projects/boleia.jpg" alt="Boleia — PWA de boleias em Luanda" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Boleia</h3>
 
-                <p class="project-category">Aplicativos · React, Supabase, Vercel · PWA · IA multi-agente</p>
+                <p class="project-category">Aplicações · React, Supabase, Vercel · PWA · IA multi-agente</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Boleia">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://eggiovetti-angola.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Site institucional da empresa Eggiovetti (Angola). React, TypeScript, Vite, Tailwind CSS, Radix UI, formulário EmailJS e mapa Leaflet.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Site institucional da Eggiovetti Angola, com formulário de contacto e mapa."
+              data-live-url="https://eggiovetti-angola.vercel.app"
+              data-code-url="">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Eggiovetti">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-5.png" alt="Eggiovetti — site institucional" loading="lazy">
+                  <img src="./assets/images/projects/eggiovetti.jpg" alt="Eggiovetti — site institucional" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Eggiovetti</h3>
 
                 <p class="project-category">Desenvolvimento web · React, TypeScript, Vite, Tailwind</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Eggiovetti">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://paia-dun.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Mercado da comunidade da UGS (compra e venda entre estudantes). Código: github.com/joaquimmulaza/paia">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Mercado online onde os estudantes da UGS compram e vendem entre si."
+              data-live-url="https://paia-dun.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/paia">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de PAIÁ">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-3.jpg" alt="PAIÁ — marketplace universitário" loading="lazy">
+                  <img src="./assets/images/projects/paia.jpg" alt="PAIÁ — marketplace universitário" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">PAIÁ</h3>
 
                 <p class="project-category">Desenvolvimento web · React, Supabase, TypeScript</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de PAIÁ">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://makini.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Plataforma que liga agricultores a equipamentos e serviços agrícolas. Código: github.com/joaquimmulaza/makini">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Plataforma que liga agricultores a equipamentos e serviços agrícolas."
+              data-live-url="https://makini.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/makini">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Makini">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-1.jpg" alt="Makini — agronegócio" loading="lazy">
+                  <img src="./assets/images/projects/makini.jpg" alt="Makini — agronegócio" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Makini</h3>
 
                 <p class="project-category">Desenvolvimento web · React, Supabase, TypeScript</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Makini">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://ubuntu-analytica.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Landing page com React e backend Convex. Código: github.com/joaquimmulaza/ubuntu-analytica">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Landing page em React com backend em Convex."
+              data-live-url="https://ubuntu-analytica.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/ubuntu-analytica">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Ubuntu Analytica">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-7.png" alt="Ubuntu Analytica" loading="lazy">
+                  <img src="./assets/images/projects/ubuntu-analytica.jpg" alt="Ubuntu Analytica" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Ubuntu Analytica</h3>
 
                 <p class="project-category">Desenvolvimento web · React, Convex, Node.js</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Ubuntu Analytica">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/sinfonia_" target="_blank" rel="noopener noreferrer"
-                title="Karaokê com letras sincronizadas, análise e tradução de músicas via Gemini Audio API.">
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
+              data-project-desc="Karaokê com letras sincronizadas e análise e tradução de músicas com IA."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/sinfonia_">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Sinfonia">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-8.jpg" alt="Sinfonia — IA musical" loading="lazy">
+                  <img src="./assets/images/projects/sinfonia.svg" alt="Sinfonia — IA musical" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Sinfonia</h3>
 
-                <p class="project-category">Aplicativos · React, FastAPI, Gemini</p>
+                <p class="project-category">Aplicações · React, FastAPI, Gemini</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Sinfonia">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://fardo-fashion-ecommerce.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="E-commerce full-stack. Código: github.com/joaquimmulaza/fardo-fashion-ecommerce">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Loja online full-stack de moda."
+              data-live-url="https://fardo-fashion-ecommerce.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/fardo-fashion-ecommerce">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Fardo Fashion">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-5.png" alt="Fardo Fashion e-commerce" loading="lazy">
+                  <img src="./assets/images/projects/fardo-fashion.svg" alt="Fardo Fashion e-commerce" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Fardo Fashion</h3>
 
                 <p class="project-category">Desenvolvimento web · React, Node.js, MongoDB</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Fardo Fashion">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://intranet-soclima.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Canal de comunicação interno. Código: github.com/joaquimmulaza/intranet-soclima">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Canal de comunicação interna da empresa."
+              data-live-url="https://intranet-soclima.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/intranet-soclima">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Intranet Soclima">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-9.png" alt="Intranet Soclima" loading="lazy">
+                  <img src="./assets/images/projects/intranet-soclima.svg" alt="Intranet Soclima" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Intranet Soclima</h3>
 
                 <p class="project-category">Desenvolvimento web · Laravel, PHP, MySQL</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Intranet Soclima">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://tasks-app-joaquim.netlify.app/" target="_blank" rel="noopener noreferrer"
-                title="Organizador de tarefas. Código: github.com/joaquimmulaza/tasks-app">
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
+              data-project-desc="Aplicação para organizar tarefas."
+              data-live-url="https://tasks-app-joaquim.netlify.app/"
+              data-code-url="https://github.com/joaquimmulaza/tasks-app">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Tasks App">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-2.png" alt="Tasks App" loading="lazy">
+                  <img src="./assets/images/projects/tasks-app.jpg" alt="Tasks App" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Tasks App</h3>
 
-                <p class="project-category">Aplicativos · React</p>
+                <p class="project-category">Aplicações · React</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Tasks App">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://frontend-five-beta-69lrg2w7f9.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Automação de catálogos e preços (Python/Pandas). Código: github.com/joaquimmulaza/auto-excel">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Automatiza catálogos e listas de preços em Python."
+              data-live-url="https://frontend-five-beta-69lrg2w7f9.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/auto-excel">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de auto-excel">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-6.png" alt="Atualizador de preços e stock" loading="lazy">
+                  <img src="./assets/images/projects/auto-excel.svg" alt="Atualizador de preços e stock" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">auto-excel</h3>
 
                 <p class="project-category">Desenvolvimento web · Python, Pandas, OpenPyXL</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de auto-excel">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://sobaixa.vercel.app" target="_blank" rel="noopener noreferrer"
-                title="Aplicação web em produção na Vercel. Código: github.com/joaquimmulaza/sobaixa">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Aplicação web publicada na Vercel."
+              data-live-url="https://sobaixa.vercel.app"
+              data-code-url="https://github.com/joaquimmulaza/sobaixa">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Sobaixa">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-3.png" alt="Sobaixa" loading="lazy">
+                  <img src="./assets/images/projects/sobaixa.jpg" alt="Sobaixa" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Sobaixa</h3>
 
                 <p class="project-category">Desenvolvimento web · React, TypeScript, Vercel</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Sobaixa">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/Yaala" target="_blank" rel="noopener noreferrer"
-                title="App mobile: dicionário e tradutor para línguas nativas de Angola (startup Orange Corners).">
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
+              data-project-desc="App de dicionário e tradução para línguas nativas de Angola."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/Yaala">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Yaala">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/euka.png" alt="Yaala — línguas de Angola" loading="lazy">
+                  <img src="./assets/images/projects/yaala.svg" alt="Yaala — línguas de Angola" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Yaala</h3>
 
-                <p class="project-category">Aplicativos · React Native</p>
+                <p class="project-category">Aplicações · React Native</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Yaala">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://github.com/joaquimmulaza/mtah2027-possession" target="_blank" rel="noopener noreferrer"
-                title="Palancas — posse de bola a partir de tracking automático (More than a Hack 2027, Fase 1). Pipeline Python determinístico que gera CSV de posse por frame.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Calcula a posse de bola a partir de dados de tracking, para o More than a Hack 2027."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/mtah2027-possession">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Palancas (mtah2027)">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-10.png" alt="mtah2027-possession — Palancas" loading="lazy">
+                  <img src="./assets/images/projects/palancas.svg" alt="mtah2027-possession — Palancas" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Palancas (mtah2027)</h3>
 
                 <p class="project-category">Desenvolvimento web · Python</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Palancas (mtah2027)">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://github.com/joaquimmulaza/sertranave" target="_blank" rel="noopener noreferrer"
-                title="SPA institucional (React Router): início, quem somos, serviços, política de qualidade, contactos, portos e clientes.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Site institucional com serviços, política de qualidade, portos e clientes."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/sertranave">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Sertranave">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-11.png" alt="Sertranave SPA" loading="lazy">
+                  <img src="./assets/images/projects/sertranave.svg" alt="Sertranave SPA" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Sertranave</h3>
 
                 <p class="project-category">Desenvolvimento web · React, Vite, TypeScript</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Sertranave">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="desenvolvimento web">
-              <a href="https://github.com/joaquimmulaza/cotarco-revendedores" target="_blank" rel="noopener noreferrer"
-                title="Cotarco Distribuidores: marketplace B2B/B2C Samsung — registo e aprovação de parceiros, catálogo WooCommerce e pagamentos AppyPay/Multicaixa.">
+            <li class="project-item active" data-filter-item data-category="desenvolvimento web"
+              data-project-desc="Marketplace B2B e B2C de produtos Samsung, com aprovação de parceiros e pagamentos por Multicaixa."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/cotarco-revendedores">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Cotarco Distribuidores">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-1.jpg" alt="Cotarco Distribuidores" loading="lazy">
+                  <img src="./assets/images/projects/cotarco.svg" alt="Cotarco Distribuidores" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Cotarco Distribuidores</h3>
 
                 <p class="project-category">Desenvolvimento web · React, Laravel, PHP</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Cotarco Distribuidores">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://kamba-legal-v2.web.app" target="_blank" rel="noopener noreferrer"
-                title="Assistente digital de processos burocráticos em Angola (chat com Gemini). Código: github.com/joaquimmulaza/kamba-legal">
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
+              data-project-desc="Assistente com IA que explica processos burocráticos em Angola."
+              data-live-url="https://kamba-legal-v2.web.app"
+              data-code-url="https://github.com/joaquimmulaza/kamba-legal">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Kamba Legal">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-7.png" alt="Kamba Legal" loading="lazy">
+                  <img src="./assets/images/projects/kamba-legal.jpg" alt="Kamba Legal" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Kamba Legal</h3>
 
-                <p class="project-category">Aplicativos · React, Gemini, Python</p>
+                <p class="project-category">Aplicações · React, Gemini, Python</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Kamba Legal">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
-            <li class="project-item active" data-filter-item data-category="aplicativos">
-              <a href="https://github.com/joaquimmulaza/simulador-arcondicionado" target="_blank" rel="noopener noreferrer"
-                title="Simulador de BTU para ar condicionado: calculadora com dimensões da divisão, ocupação, sol e equipamentos.">
+            <li class="project-item active" data-filter-item data-category="aplicacoes"
+              data-project-desc="Calcula os BTU certos a partir do tamanho da divisão, das pessoas, do sol e dos equipamentos."
+              data-live-url=""
+              data-code-url="https://github.com/joaquimmulaza/simulador-arcondicionado">
+
+              <div class="project-card">
+                <button type="button" class="project-card__open" data-project-open aria-label="Ver detalhes de Simulador ar condicionado">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
+                  <span class="project-item-icon-box" aria-hidden="true">
                     <ion-icon name="eye-outline"></ion-icon>
-                  </div>
+                  </span>
 
-                  <img src="./assets/images/project-8.jpg" alt="Simulador ar condicionado" loading="lazy">
+                  <img src="./assets/images/projects/simulador.svg" alt="Simulador ar condicionado" loading="lazy">
                 </figure>
 
                 <h3 class="project-title">Simulador ar condicionado</h3>
 
-                <p class="project-category">Aplicativos · React, TypeScript, Vite</p>
+                <p class="project-category">Aplicações · React, TypeScript, Vite</p>
 
-              </a>
+                </button>
+
+                <button type="button" class="project-preview-btn" data-project-preview aria-label="Pré-visualizar imagem de Simulador ar condicionado">
+                  <ion-icon name="eye-outline"></ion-icon>
+                </button>
+              </div>
+
             </li>
 
           </ul>
@@ -1102,43 +1273,55 @@
         - #CONTACT
       -->
 
-      <article class="contact" data-page="contato">
+      <!-- copy:block:contact -->
+      <article class="contact" data-page="contacto">
 
         <header>
-          <h2 class="h2 article-title">Contato</h2>
+          <h2 class="h2 article-title">Vamos falar?</h2>
         </header>
 
         <section class="mapbox" data-mapbox>
-          <figure>
+          <div class="map-facade" data-map-facade>
+            <p class="map-facade__text">Luanda (Viana), Angola</p>
+            <button type="button" class="map-facade__btn" data-map-load>Carregar mapa</button>
+          </div>
+          <figure hidden data-map-embed>
             <iframe
-              src="https://www.google.com/maps/d/u/0/embed?mid=1lEAFKWnV9iXI80mk4OyUOfLwWa4&msa=0&ie=UTF8&t=h&ll=-8.83833300000001%2C13.234444000000014&spn=0%2C0&output=embed&z=17"
-              width="400" height="300" loading="lazy"></iframe>
+              title="Mapa — Luanda (Viana)"
+              data-map-iframe
+              width="400" height="300" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </figure>
         </section>
 
         <section class="about-text">
           <p>
-            Disponível para projetos, trabalho remoto e oportunidades na Europa. Envie uma mensagem abaixo ou contacte-me por email e LinkedIn.
+            Estou disponível para projetos, trabalho remoto e oportunidades na Europa. Envie-me uma mensagem pelo formulário, por email ou pelo LinkedIn.
           </p>
         </section>
 
         <section class="contact-form">
 
-          <h3 class="h3 form-title">Formulário de Contato</h3>
+          <h3 class="h3 form-title">Formulário de contacto</h3>
 
           <form action="#" class="form" data-form>
 
             <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Nome Completo" required data-form-input>
+              <label class="sr-only" for="contact-fullname">Nome completo</label>
+              <input type="text" id="contact-fullname" name="fullname" class="form-input" placeholder="Nome completo" required data-form-input autocomplete="name">
 
-              <input type="email" name="email" class="form-input" placeholder="Email" required data-form-input>
+              <label class="sr-only" for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" class="form-input" placeholder="Email" required data-form-input autocomplete="email">
             </div>
 
-            <textarea name="message" class="form-input" placeholder="Sua Mensagem" required data-form-input></textarea>
+            <label class="sr-only" for="contact-message">Mensagem</label>
+            <textarea id="contact-message" name="message" class="form-input" placeholder="A sua mensagem" required data-form-input></textarea>
 
-            <button class="form-btn" type="submit" disabled data-form-btn>
+            <p class="form-status" id="form-status" data-form-status role="status" aria-live="polite"></p>
+
+            <button class="form-btn" type="submit" disabled data-form-btn aria-describedby="form-status">
               <ion-icon name="paper-plane"></ion-icon>
-              <span>Enviar Mensagem</span>
+              <span>Enviar mensagem</span>
             </button>
 
           </form>
@@ -1156,10 +1339,41 @@
 
 
 
+  <dialog class="portfolio-dialog" data-portfolio-dialog aria-labelledby="portfolio-dialog-title">
+
+    <div class="portfolio-dialog__panel" data-dialog-panel>
+
+      <button type="button" class="portfolio-dialog__close" data-dialog-close aria-label="Fechar">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <figure class="portfolio-dialog__media">
+        <img src="" alt="" data-dialog-img width="960" height="540">
+      </figure>
+
+      <div class="portfolio-dialog__body" data-dialog-body hidden>
+        <h2 class="portfolio-dialog__title h2" id="portfolio-dialog-title" data-dialog-title></h2>
+        <p class="portfolio-dialog__stack" data-dialog-stack></p>
+        <p class="portfolio-dialog__desc" data-dialog-desc></p>
+        <div class="portfolio-dialog__actions">
+          <a class="portfolio-dialog__btn portfolio-dialog__btn--primary" data-dialog-live href="#" target="_blank" rel="noopener noreferrer">
+            Ver site
+          </a>
+          <a class="portfolio-dialog__btn portfolio-dialog__btn--ghost" data-dialog-code href="#" target="_blank" rel="noopener noreferrer">
+            Ver código
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </dialog>
+
   <!--
     - custom js link
   -->
   <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/motion.js"></script>
 
   <!--
     - ionicon link

@@ -616,6 +616,28 @@ main {
   overflow: hidden;
 }
 
+.testimonials--single .testimonials-list {
+  overflow-x: visible;
+  padding-bottom: 25px;
+}
+
+.testimonials--single .testimonials-item {
+  min-width: 100%;
+}
+
+.testimonials--single .testimonials-text {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.testimonials-meta {
+  display: block;
+  margin-top: 8px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+}
+
 
 /**
  * #testimonials-modal

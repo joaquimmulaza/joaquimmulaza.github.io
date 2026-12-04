@@ -386,9 +386,12 @@ main {
   font-size: 13px;
   color: var(--orange-yellow-crayola);
   background: var(--border-gradient-onyx);
-  padding: 10px 12px;
-  min-height: 44px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
   min-width: 44px;
+  min-height: 44px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -470,8 +473,12 @@ main {
 .social-item .social-link {
   color: var(--light-gray-70);
   font-size: 18px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
   min-width: 44px;
   min-height: 44px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1125,7 +1132,7 @@ main {
   color: var(--light-gray);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
-  text-transform: capitalize;
+  text-transform: none;
   width: 100%;
   padding: 8px 10px;
   border-radius: 8px;
@@ -1315,7 +1322,7 @@ main {
   color: var(--white-2);
   font-size: var(--fs-5);
   font-weight: var(--fw-400);
-  text-transform: capitalize;
+  text-transform: none;
   line-height: 1.3;
 }
 
@@ -1609,7 +1616,11 @@ textarea.form-input::-webkit-resizer { display: none; }
   .info_more-btn {
     top: -30px;
     right: -30px;
-    padding: 10px 15px;
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
   }
 
   .info_more-btn span {

@@ -2081,6 +2081,22 @@ html.is-ready .main-content {
   transition: transform var(--duration-press) var(--ease-out);
 }
 
+.service-card-btn--inactive {
+  cursor: default;
+  pointer-events: none;
+}
+
+.service-item:has(.service-card-btn--inactive) {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-item:has(.service-card-btn--inactive):hover {
+    transform: none;
+    box-shadow: var(--shadow-2);
+  }
+}
+
 @media (min-width: 580px) {
   .service-card-btn {
     flex-direction: row;

@@ -339,9 +339,23 @@ main {
   border-radius: 20px;
   box-shadow: var(--shadow-2), 0 0 0 1px var(--surface-border);
   overflow: hidden;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 80px;
+}
+
+.avatar-box picture {
+  display: block;
+  line-height: 0;
+  width: 100%;
 }
 
 .avatar-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
   transition: transform 480ms var(--ease-out);
 }
 
@@ -878,11 +892,6 @@ main {
 }
 
 .modal-img-wrapper > img { display: none; }
-
-#avatar{
-  position: relative;
-  bottom: 15px;
-}
 
 .modal-title { margin-bottom: 4px; }
 
@@ -1451,7 +1460,7 @@ textarea.form-input::-webkit-resizer { display: none; }
   border-radius: var(--radius-md);
   font-size: var(--fs-6);
   font-weight: var(--fw-600);
-  text-transform: capitalize;
+  text-transform: none;
   box-shadow: var(--shadow-3);
   z-index: 1;
   transition:
@@ -1605,9 +1614,10 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .sidebar-info { gap: 25px; }
 
-  .avatar-box { border-radius: 30px; }
-
-  .avatar-box img { width: 120px; }
+  .avatar-box {
+    border-radius: 30px;
+    width: 120px;
+  }
 
   .info-content .name { margin-bottom: 15px; }
 
@@ -2105,7 +2115,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .sidebar-info { flex-direction: column; }
 
-  .avatar-box img { width: 150px; }
+  .avatar-box { width: 150px; }
 
   .info-content .name {
     white-space: nowrap;

@@ -343,6 +343,7 @@ main {
   place-items: center;
   aspect-ratio: 1;
   width: 80px;
+  flex-shrink: 0;
 }
 
 .avatar-box picture {
